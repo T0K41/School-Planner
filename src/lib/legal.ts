@@ -32,11 +32,11 @@ export const PRIVACY: Section[] = [
     "Data is sent over HTTPS and every database table is protected so that an account can only read its own rows. No online service can be guaranteed to be completely secure, so please keep your Google account safe.",
     "Data dihantar melalui HTTPS dan setiap jadual pangkalan data dilindungi supaya sesebuah akaun hanya boleh membaca datanya sendiri. Tiada perkhidmatan dalam talian yang boleh dijamin selamat sepenuhnya, jadi sila jaga keselamatan akaun Google anda."]] },
   { h: ["Cookies and local storage", "Kuki dan storan setempat"], p: [[
-    "The app keeps your sign-in session and your language choice in your browser. We do not use advertising or analytics trackers.",
-    "Aplikasi menyimpan sesi log masuk dan pilihan bahasa anda dalam pelayar anda. Kami tidak menggunakan penjejak iklan atau analitik."]] },
+    "The app keeps your sign-in session and your language choice in your browser. We do not use advertising trackers. We use privacy-friendly visitor statistics (page views, country and device type) that do not use cookies and do not identify you.",
+    "Aplikasi menyimpan sesi log masuk dan pilihan bahasa anda dalam pelayar anda. Kami tidak menggunakan penjejak iklan. Kami menggunakan statistik pelawat mesra privasi (paparan halaman, negara dan jenis peranti) yang tidak menggunakan kuki dan tidak mengenal pasti anda."]] },
   { h: ["Keeping and deleting your data", "Menyimpan dan memadam data anda"], p: [[
-    "We keep your data while your account is active. You can edit or delete most items inside the app; deleting a child record also deletes that child's planner. To delete your whole account and all its data, email us and we will do it.",
-    "Kami menyimpan data anda selagi akaun aktif. Anda boleh mengubah atau memadam kebanyakan item dalam aplikasi; memadam rekod anak turut memadam perancang anak itu. Untuk memadam seluruh akaun dan semua datanya, e-mel kami dan kami akan melakukannya."]] },
+    "We keep your data while your account is active. You can edit or delete most items inside the app; deleting a child record also deletes that child's planner. To delete your whole account and all its data, go to Settings and choose Delete account. This is permanent and removes everything, including journal entries and notes. If you cannot sign in, email us and we will do it.",
+    "Kami menyimpan data anda selagi akaun aktif. Anda boleh mengubah atau memadam kebanyakan item dalam aplikasi; memadam rekod anak turut memadam perancang anak itu. Untuk memadam seluruh akaun dan semua datanya, pergi ke Tetapan dan pilih Padam akaun. Ini kekal dan memadam segalanya, termasuk entri jurnal dan nota. Jika anda tidak dapat log masuk, e-mel kami dan kami akan melakukannya."]] },
   { h: ["Your choices", "Pilihan anda"], p: [[
     "You may ask to see, correct or delete the information we hold about you. Use the contact address below.",
     "Anda boleh meminta untuk melihat, membetulkan atau memadam maklumat yang kami simpan tentang anda. Gunakan alamat hubungan di bawah."]] },
