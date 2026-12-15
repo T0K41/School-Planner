@@ -21,12 +21,13 @@ const COPY = {
     noAccount: "Don't have an account?",
     signUp: "Sign up now",
     safe: "Safe. Secure. Your data is protected.",
+    free: "Free for students and parents. No new password needed.",
     terms: ["By continuing, you agree to our ", "Terms of Service", " and ", "Privacy Policy"],
     features: [
-      ["Timetable", "See your class schedule"],
-      ["Homework", "Check your assignments"],
-      ["Exams", "Know your exam dates"],
-      ["Calendar", "See important events"],
+      ["Timetable", "Your weekly classes at a glance"],
+      ["Homework", "Never miss a deadline"],
+      ["Exams", "Countdown to every exam"],
+      ["Calendar", "School and public holidays"],
     ],
   },
   ms: {
@@ -37,12 +38,13 @@ const COPY = {
     noAccount: "Belum mempunyai akaun?",
     signUp: "Daftar Sekarang",
     safe: "Selamat. Data anda dilindungi.",
+    free: "Percuma untuk pelajar dan ibu bapa. Tiada kata laluan baru.",
     terms: ["Dengan meneruskan, anda bersetuju dengan ", "Syarat Perkhidmatan", " dan ", "Dasar Privasi"],
     features: [
-      ["Jadual Waktu", "Lihat jadual kelas anda"],
-      ["Kerja Sekolah", "Semak tugasan anda"],
-      ["Peperiksaan", "Ketahui jadual peperiksaan"],
-      ["Kalendar", "Lihat acara penting"],
+      ["Jadual Waktu", "Kelas mingguan sekali pandang"],
+      ["Kerja Sekolah", "Jangan terlepas tarikh akhir"],
+      ["Peperiksaan", "Kiraan detik setiap peperiksaan"],
+      ["Kalendar", "Cuti sekolah dan cuti umum"],
     ],
   },
 } as const;
@@ -121,6 +123,7 @@ export default function WelcomePage() {
 
       <div className="wl-act">
         {error && <div className="wl-err"><Alert>{error}</Alert></div>}
+        <p className="wl-safe"><ShieldCheck size={17} aria-hidden="true" /> {t.free}</p>
         <button type="button" className="wl-g" onClick={handleSignIn} disabled={loading} aria-busy={loading}>
           <span className="gi">{loading ? <span style={{ color: "#1D4ED8" }}><Spinner /></span> : <GoogleG />}</span>
           {loading ? t.connecting : t.google}
