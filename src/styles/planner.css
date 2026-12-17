@@ -189,6 +189,8 @@ button.pl-cl{cursor:pointer}
 .pl-ic.sm{width:34px;height:34px;border-radius:11px}
 .pl-pill{padding:0 12px;font-size:13px}
 .pl-pill svg{display:none}
+.pl-pill.pl-ico{padding:0;width:44px;justify-content:center}
+.pl-pill.pl-ico svg{display:block}
 .pl-hd h1{white-space:nowrap}
 .pl-qr{display:block;width:100%;max-width:300px;height:auto;margin:0 auto;border-radius:18px}
 .pl-danger .pl-tx b{color:#DC2626}
