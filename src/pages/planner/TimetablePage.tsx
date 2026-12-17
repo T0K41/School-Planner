@@ -1,11 +1,12 @@
 import { useState, type FormEvent } from "react";
-import { CalendarDays } from "lucide-react";
+import { CalendarDays, Share2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Empty, Field, FormFooter, LoadGate, PageHeader, PageShell, Sheet, SubjectSelect, useAction, useOpenOnNew } from "@/components/planner/ui";
 import TimetableBoard, { DailyTip, WeekChips } from "@/components/planner/TimetableBoard";
 import { useLang } from "@/hooks/useLang";
 import { usePlanner } from "@/hooks/usePlanner";
 import { hhmm, isoWeekday, WEEKDAYS, type Entry } from "@/lib/planner";
+import { renderTimetable, shareTimetable } from "@/lib/shareTimetable";
 
 export function EntryForm({ initial, day, onClose }: { initial: Entry | null; day: number; onClose: () => void }) {
   const { L, lang } = useLang();
@@ -49,12 +50,20 @@ export function EntryForm({ initial, day, onClose }: { initial: Entry | null; da
 }
 
 export default function TimetablePage() {
-  const { L } = useLang();
+  const { L, lang } = useLang();
   const { data } = usePlanner();
+  const [sharing, setSharing] = useState(false);
   const today = isoWeekday(new Date());
   const [day, setDay] = useState(today);
   const [editing, setEditing] = useState<Entry | "new" | null>(null);
   useOpenOnNew(() => setEditing("new"));
+  async function share() {
+    setSharing(true);
+    try {
+      const blob = await renderTimetable(data.timetable_entries, data.subjects, lang, L);
+      await shareTimetable(blob, "rancangplus-timetable");
+    } finally { setSharing(false); }
+  }
   const hasRows = data.timetable_entries.some((e) => e.weekday === day);
 
   return (
@@ -64,7 +73,10 @@ export default function TimetablePage() {
         sub={L("Your weekly classes", "Kelas mingguan anda")}
         onAdd={() => setEditing("new")}
         addLabel={L("Add class", "Tambah kelas")}
-        extra={<button type="button" className="pl-pill" onClick={() => setDay(today)}><CalendarDays size={18} aria-hidden="true" />{L("Today", "Hari Ini")}</button>}
+        extra={<>
+          <button type="button" className="pl-pill" onClick={() => setDay(today)}><CalendarDays size={18} aria-hidden="true" />{L("Today", "Hari Ini")}</button>
+          {data.timetable_entries.length > 0 && <button type="button" className="pl-pill pl-ico" disabled={sharing} onClick={() => void share()} aria-label={L("Share timetable as image", "Kongsi jadual sebagai gambar")} title={L("Share", "Kongsi")}><Share2 size={18} aria-hidden="true" /></button>}
+        </>}
       />
       <LoadGate>
         <WeekChips day={day} onPick={setDay} has={(n) => data.timetable_entries.some((e) => e.weekday === n)} />
