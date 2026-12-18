@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { Bell, CalendarDays, ChevronRight, ClipboardList, Flower2, Library, Settings, Sparkles, StickyNote, Umbrella, type LucideIcon, BookHeart } from "lucide-react";
+import { Bell, CalendarDays, ChevronRight, ClipboardList, Flower2, Library, Settings, Sparkles, StickyNote, Umbrella, type LucideIcon, BookHeart, Target } from "lucide-react";
 import { LangToggle } from "@/components/ui/LangToggle";
 import { useAuth } from "@/hooks/useAuth";
 import { useLang } from "@/hooks/useLang";
@@ -29,6 +29,7 @@ export default function FemaleDashboard() {
       ? { icon: ClipboardList, en: "Tasks", ms: "Tugasan", bg: "#E4EBFF", c: "#4A6CE0", to: "/tasks" }
       : { icon: Umbrella, en: "Holidays", ms: "Cuti", bg: "#EBE0FB", c: "#8E63D6", to: "/calendar" },
     { icon: StickyNote, en: "Notes", ms: "Nota", bg: "#FFF1B8", c: "#D99A00", to: "/notes" },
+    ...(secondary ? [{ icon: Target, en: "Goals", ms: "Sasaran", bg: "#DDF3E8", c: "#1F8A5B", to: "/goals" }] : []),
     ...(secondary ? [{ icon: BookHeart, en: "Journal", ms: "Jurnal", bg: "#FDE7F1", c: "#C2417A", to: "/journal" }] : []),
     { icon: Settings, en: "Settings", ms: "Tetapan", bg: "#D1F2E6", c: "#1E9E7A", to: "/settings" },
   ];
