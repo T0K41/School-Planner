@@ -1,1 +1,8 @@
-
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "my.rancangplus.app",
+    "sha256_cert_fingerprints": ["51:D3:FD:AF:29:B7:30:39:2C:13:EA:02:08:E5:A6:1F:EE:84:3E:F1:31:86:98:55:91:FF:F4:55:88:A6:C9:33"]
+  }
+}]
