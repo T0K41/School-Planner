@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { BookHeart, CalendarDays, ChevronRight, CircleUser, Languages, Library, LogOut, Pencil, Trash2, ShieldCheck, StickyNote, type LucideIcon } from "lucide-react";
+import { BookHeart, CalendarDays, ChevronRight, CircleUser, Languages, Library, LogOut, Pencil, Trash2, ShieldCheck, StickyNote, Target, type LucideIcon } from "lucide-react";
 import { PageHeader, PageShell, Sheet } from "@/components/planner/ui";
 import DonateCard from "@/components/planner/DonateCard";
 import ParentLinkCard from "@/components/planner/ParentLinkCard";
@@ -85,6 +85,7 @@ export default function SettingsPage() {
 
       <h2 className="pl-h2">{L("Shortcuts", "Pintasan")}</h2>
       {student && <LinkRow to="/subjects" icon={Library} label={L("Subjects", "Subjek")} />}
+      {student && <LinkRow to="/goals" icon={Target} label={L("Goals", "Sasaran")} />}
       {profile?.role === "secondary_student" && <LinkRow to="/journal" icon={BookHeart} label={L("Journal", "Jurnal")} />}
       {student && <LinkRow to="/notes" icon={StickyNote} label={L("Notes", "Nota")} />}
       <LinkRow to="/calendar" icon={CalendarDays} label={L("Calendar", "Kalendar")} />
