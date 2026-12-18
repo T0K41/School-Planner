@@ -6,12 +6,12 @@ def runNumber = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger()
 
 android {
     namespace 'my.rancangplus.app'
-    compileSdk 34
+    compileSdk 36
 
     defaultConfig {
         applicationId 'my.rancangplus.app'
         minSdk 26
-        targetSdk 34
+        targetSdk 35
         versionCode runNumber
         versionName "1.0.${runNumber}"
     }
