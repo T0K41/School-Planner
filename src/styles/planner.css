@@ -216,3 +216,6 @@ button.pl-cl{cursor:pointer}
 .pl-moods button{flex:1;min-height:48px;border-radius:14px;border:1.5px solid #DCE4F5;background:#fff;font-size:24px;cursor:pointer}
 .pl-moods button[aria-pressed=true]{border-color:var(--a);background:var(--as)}
 .pl-mood{font-size:24px;background:var(--as)}
+/* goals */
+.pl-gp{display:block;height:8px;margin:8px 0 4px;border-radius:99px;background:#E6ECF8;overflow:hidden}
+.pl-gp i{display:block;height:100%;border-radius:99px;background:var(--a)}
