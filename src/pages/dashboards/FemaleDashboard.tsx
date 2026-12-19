@@ -31,6 +31,7 @@ export default function FemaleDashboard() {
     { icon: StickyNote, en: "Notes", ms: "Nota", bg: "#FFF1B8", c: "#D99A00", to: "/notes" },
     { icon: School, en: "Class", ms: "Kelas", bg: "#D8F3EF", c: "#0F766E", to: "/classes" },
     ...(secondary ? [{ icon: Target, en: "Goals", ms: "Sasaran", bg: "#DDF3E8", c: "#1F8A5B", to: "/goals" }] : []),
+    ...(secondary ? [{ icon: CalendarDays, en: "Calendar", ms: "Kalendar", bg: "#EBE0FB", c: "#8E63D6", to: "/calendar" }] : []),
     ...(secondary ? [{ icon: BookHeart, en: "Journal", ms: "Jurnal", bg: "#FDE7F1", c: "#C2417A", to: "/journal" }] : []),
     { icon: Settings, en: "Settings", ms: "Tetapan", bg: "#D1F2E6", c: "#1E9E7A", to: "/settings" },
   ];
