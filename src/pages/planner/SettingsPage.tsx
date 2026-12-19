@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { BookHeart, CalendarDays, ChevronRight, CircleUser, Languages, Library, LogOut, Pencil, Trash2, ShieldCheck, StickyNote, Target, type LucideIcon } from "lucide-react";
+import { BookHeart, CalendarDays, ChevronRight, CircleUser, Languages, Library, LogOut, Pencil, School, Trash2, ShieldCheck, StickyNote, Target, type LucideIcon } from "lucide-react";
 import { PageHeader, PageShell, Sheet } from "@/components/planner/ui";
 import DonateCard from "@/components/planner/DonateCard";
 import ParentLinkCard from "@/components/planner/ParentLinkCard";
@@ -8,6 +8,7 @@ import { LangToggle } from "@/components/ui/LangToggle";
 import { Alert } from "@/components/ui/Alert";
 import { Spinner } from "@/components/ui/Spinner";
 import { useAuth } from "@/hooks/useAuth";
+import { isStudentRole } from "@/lib/roles";
 import { useLang } from "@/hooks/useLang";
 import { deleteMyAccount, signOut } from "@/services/authService";
 import { logError, toFriendlyMessage } from "@/lib/errors";
@@ -33,7 +34,7 @@ export default function SettingsPage() {
   const [delBusy, setDelBusy] = useState(false);
   const [delError, setDelError] = useState<string | null>(null);
   const phrase = L("DELETE", "PADAM");
-  const student = profile?.role !== "parent";
+  const student = isStudentRole(profile?.role);
 
   async function handleSignOut() {
     setError(null);
@@ -83,12 +84,13 @@ export default function SettingsPage() {
         </>
       )}
 
-      <h2 className="pl-h2">{L("Shortcuts", "Pintasan")}</h2>
+      {profile?.role !== "teacher" && <h2 className="pl-h2">{L("Shortcuts", "Pintasan")}</h2>}
+      {profile?.role !== "teacher" && <LinkRow to="/classes" icon={School} label={L("My classes", "Kelas saya")} />}
       {student && <LinkRow to="/subjects" icon={Library} label={L("Subjects", "Subjek")} />}
       {student && <LinkRow to="/goals" icon={Target} label={L("Goals", "Sasaran")} />}
       {profile?.role === "secondary_student" && <LinkRow to="/journal" icon={BookHeart} label={L("Journal", "Jurnal")} />}
       {student && <LinkRow to="/notes" icon={StickyNote} label={L("Notes", "Nota")} />}
-      <LinkRow to="/calendar" icon={CalendarDays} label={L("Calendar", "Kalendar")} />
+      {profile?.role !== "teacher" && <LinkRow to="/calendar" icon={CalendarDays} label={L("Calendar", "Kalendar")} />}
 
       <h2 className="pl-h2">{L("About", "Tentang")}</h2>
       <div className="pl-card" style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>

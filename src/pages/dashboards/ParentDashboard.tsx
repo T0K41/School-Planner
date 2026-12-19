@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { BookOpen, CalendarDays, ChevronRight, ClipboardCheck, GraduationCap, Settings, Umbrella, Users, Bell, UserPlus, type LucideIcon } from "lucide-react";
+import { BookOpen, CalendarDays, ChevronRight, ClipboardCheck, GraduationCap, Settings, Umbrella, Users, Bell, UserPlus, School, type LucideIcon } from "lucide-react";
 import { QuickAccess, Section, SectionTitle, Sq, StatTile, TopBar, Hero } from "@/components/dashboard/parts";
 import { childColor } from "@/pages/planner/ChildrenPage";
 import { useLang } from "@/hooks/useLang";
@@ -152,6 +152,7 @@ export default function ParentDashboard() {
           items={[
             { icon: Users, label: L("Children", "Anak-anak"), bg: "#EAF2FF", ib: "#2F6FE4", to: "/children" },
             { icon: CalendarDays, label: L("Calendar", "Kalendar"), bg: "#E8F8EF", ib: "#22A35A", to: "/calendar" },
+            { icon: School, label: L("Class", "Kelas"), bg: "#E0F5F2", ib: "#0F766E", to: "/classes" },
             { icon: Bell, label: L("Alerts", "Notifikasi"), bg: "#F0EBFF", ib: "#7C5CE0", to: "/alerts" },
             { icon: Settings, label: L("Settings", "Tetapan"), bg: "#FFF6E0", ib: "#E8A400", to: "/settings" },
           ]}

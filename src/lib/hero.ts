@@ -13,7 +13,7 @@ export function heroFor(role: Role, gender: Gender | null | undefined): string |
   const key = role === "primary_student" ? "primary" : role === "secondary_student" ? "secondary" : "parent";
   const found = custom[`/src/assets/hero-${key}-${g}.webp`];
   if (found) return found;
-  if (role === "parent") return couple; // a couple suits either parent
+  if (role === "parent" || role === "teacher") return couple; // a couple suits either parent
   if (g === "female") return null; // no girl artwork bundled yet
   return role === "primary_student" ? boy : student;
 }

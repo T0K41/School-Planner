@@ -11,7 +11,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useLang } from "@/hooks/useLang";
 import { useRoleMeta } from "@/hooks/useRoleMeta";
 import { schemaFor } from "@/schemas/profileSchema";
-import { dashboardPathFor, genderClassFor } from "@/lib/roles";
+import { dashboardPathFor, genderClassFor, isStudentRole } from "@/lib/roles";
 import { heroFor } from "@/lib/hero";
 import { logError, toFriendlyMessage } from "@/lib/errors";
 import { GENDERS, PRIMARY_LEVELS, SECONDARY_LEVELS, SESSIONS, type Gender, type ProfileInput, type Role, type SchoolSession } from "@/types/database";
@@ -40,6 +40,9 @@ function Field({ id, label, error, hint, children }: { id: string; label: string
 
 function toInput(role: Role, v: FormValues): ProfileInput {
   const t = (s: string) => s.trim();
+  if (role === "teacher") {
+    return { role, full_name: t(v.full_name), gender: v.gender as Gender, phone_number: t(v.phone_number) || null, school_name: t(v.school_name), class_name: null, school_level: null, school_session: null };
+  }
   if (role === "parent") {
     return { role, full_name: t(v.full_name), gender: v.gender as Gender, phone_number: t(v.phone_number) || null, school_name: null, class_name: null, school_level: null, school_session: null };
   }
@@ -97,7 +100,8 @@ function ProfileForm({ role, mode }: { role: Role; mode: "create" | "edit" }) {
 
   const gender = watch("gender"); // live theme preview while choosing
   const levels = role === "primary_student" ? PRIMARY_LEVELS : SECONDARY_LEVELS;
-  const isStudent = role !== "parent";
+  const isStudent = isStudentRole(role);
+  const isTeacher = role === "teacher";
   const dest = mode === "edit" ? "/profile" : dashboardPathFor(role);
 
   async function onSubmit(values: FormValues) {
@@ -133,7 +137,7 @@ function ProfileForm({ role, mode }: { role: Role; mode: "create" | "edit" }) {
     <>
       <h1 className="oh">{mode === "edit" ? L("Edit your profile", "Ubah profil anda") : L("Tell us about you", "Beritahu kami tentang anda")}</h1>
       <p className="op">
-        {isStudent ? L("This helps us set up your school planner.", "Ini membantu kami menyediakan perancang sekolah anda.") : L("Set up your parent / guardian account.", "Sediakan akaun ibu bapa / penjaga anda.")}
+        {isStudent ? L("This helps us set up your school planner.", "Ini membantu kami menyediakan perancang sekolah anda.") : isTeacher ? L("Set up your teacher account.", "Sediakan akaun guru anda.") : L("Set up your parent / guardian account.", "Sediakan akaun ibu bapa / penjaga anda.")}
       </p>
 
       <form onSubmit={handleSubmit(onSubmit)} noValidate className={`card fm ${genderClassFor(gender === "female" ? "female" : "male")}`}>
@@ -202,6 +206,12 @@ function ProfileForm({ role, mode }: { role: Role; mode: "create" | "edit" }) {
               <div className="fe" role="alert">{errors.school_session?.message}</div>
             </fieldset>
           </>
+        )}
+
+        {isTeacher && (
+          <Field id="school_name" label={L("School name", "Nama sekolah")} error={errors.school_name?.message}>
+            <input id="school_name" className="in" placeholder={L("e.g. SK Taman Sinar", "cth. SK Taman Sinar")} aria-invalid={invalid("school_name")} aria-describedby={describe("school_name")} {...register("school_name")} />
+          </Field>
         )}
 
         {!isStudent && (

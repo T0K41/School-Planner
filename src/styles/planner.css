@@ -219,3 +219,27 @@ button.pl-cl{cursor:pointer}
 /* goals */
 .pl-gp{display:block;height:8px;margin:8px 0 4px;border-radius:99px;background:#E6ECF8;overflow:hidden}
 .pl-gp i{display:block;height:100%;border-radius:99px;background:var(--a)}
+
+/* ===== Guru kelas (classes) ===== */
+.cls-tabs{display:flex;gap:6px;margin:4px 0 12px;padding:4px;background:var(--as);border-radius:14px}
+.cls-tabs button{flex:1;border:0;background:transparent;padding:10px 4px;border-radius:11px;font:inherit;font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer}
+.cls-tabs button.on{background:#fff;color:var(--a);box-shadow:0 1px 4px #0b1e2d1f}
+.cls-it{align-items:flex-start;gap:12px}
+.cls-it .pl-tx{flex:1;min-width:0}
+.cls-body{white-space:pre-wrap;color:inherit;opacity:.85;margin-top:4px}
+.cls-chk{flex:none;width:26px;height:26px;border-radius:9px;border:2px solid #b5c9d9;background:#fff;color:#fff;font-size:15px;line-height:1;display:grid;place-items:center;cursor:pointer;margin-top:2px;padding:0}
+.cls-chk.on{background:#18a058;border-color:#18a058}
+.cls-done .pl-tx b{text-decoration:line-through;opacity:.55}
+.cls-x{flex:none;border:0;background:transparent;color:#d6455d;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;cursor:pointer}
+.cls-cf{display:flex;gap:6px;flex:none}
+.cls-cf .pl-btn{padding:8px 10px;font-size:13px}
+.cls-day{padding:14px}
+.cls-day h3{font-size:15px;margin:0 0 8px}
+.cls-slot{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid #e6eef5}
+.cls-slot:first-of-type{border-top:0}
+.cls-time{width:92px;flex:none;font-weight:700;font-size:13px;color:var(--a)}
+.cls-slot .pl-tx{flex:1;min-width:0}
+.cls-code{font-family:ui-monospace,monospace;font-size:34px;font-weight:800;letter-spacing:4px;text-align:center;color:var(--a);background:var(--as);border-radius:16px;padding:16px 8px;margin:12px 0}
+.pl-code-s{letter-spacing:1px;color:var(--a)}
+.pl-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pl-add.pl-ico2{background:var(--as);color:var(--a);box-shadow:none}

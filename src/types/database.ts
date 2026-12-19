@@ -1,4 +1,4 @@
-export type Role = "primary_student" | "secondary_student" | "parent";
+export type Role = "primary_student" | "secondary_student" | "parent" | "teacher";
 
 export const PRIMARY_LEVELS = ["Year 1", "Year 2", "Year 3", "Year 4", "Year 5", "Year 6"] as const;
 export const SECONDARY_LEVELS = ["Form 1", "Form 2", "Form 3", "Form 4", "Form 5"] as const;

@@ -31,6 +31,8 @@ export function useRoleMeta(): (role: Role) => RoleMeta {
       return { title: L("Primary Student", "Murid Sekolah Rendah"), desc: L("For Year 1–6 students.", "Untuk murid Tahun 1–6."), img: boy, avatar: avPrimary, level: L("Year 1 – Year 6", "Tahun 1 – Tahun 6"), tagline: L("Bright and colourful", "Ceria dan berwarna"), color: "#2B8CCB", soft: "#E6F4FD", mode: "pri" };
     if (role === "secondary_student")
       return { title: L("Secondary Student", "Pelajar Menengah"), desc: L("For Form 1–5 students.", "Untuk pelajar Tingkatan 1–5."), img: student, avatar: avSecondary, level: L("Form 1 – Form 5", "Tingkatan 1 – Tingkatan 5"), tagline: L("Focused and achieving", "Fokus dan berprestasi"), color: "#172554", soft: "#DBEAFE", mode: "sec" };
+    if (role === "teacher")
+      return { title: L("Teacher", "Guru"), desc: L("Share homework, timetable and notices with your class.", "Kongsi kerja rumah, jadual dan pengumuman dengan kelas anda."), img: couple, avatar: avParent, tagline: L("Share class updates in one place", "Kongsi maklumat kelas di satu tempat"), color: "#0F766E", soft: "#DDF5F1", mode: "par" };
     return {
       title: L("Parent / Guardian", "Ibu Bapa / Penjaga"),
       desc: L("Manage and monitor your children's school activities.", "Urus dan pantau aktiviti sekolah anak anda."),

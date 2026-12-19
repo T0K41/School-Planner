@@ -4,18 +4,26 @@ export const ROLE_LABEL: Record<Role, string> = {
   primary_student: "Primary Student",
   secondary_student: "Secondary Student",
   parent: "Parent / Guardian",
+  teacher: "Teacher",
 };
+
+/** Primary or secondary student (the roles that own a personal planner). */
+export function isStudentRole(role: Role | null | undefined): boolean {
+  return role === "primary_student" || role === "secondary_student";
+}
 
 export function dashboardPathFor(role: Role): string {
   return role === "primary_student"
     ? "/dashboard/primary"
     : role === "secondary_student"
       ? "/dashboard/secondary"
-      : "/dashboard/parent";
+      : role === "teacher"
+        ? "/dashboard/teacher"
+        : "/dashboard/parent";
 }
 
 export function themeClassFor(role: Role | null | undefined): string {
-  return role === "secondary_student" ? "theme-secondary" : role === "parent" ? "theme-parent" : "theme-primary";
+  return role === "secondary_student" ? "theme-secondary" : role === "parent" || role === "teacher" ? "theme-parent" : "theme-primary";
 }
 
 /** Single source of truth for "where should this user go after auth?" */

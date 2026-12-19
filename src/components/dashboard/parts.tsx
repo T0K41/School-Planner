@@ -6,6 +6,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useLang } from "@/hooks/useLang";
 import { usePlanner } from "@/hooks/usePlanner";
 import { hasAlerts } from "@/lib/today";
+import { isStudentRole } from "@/lib/roles";
 
 export const cssVar = (name: string, value: string) => ({ [name]: value }) as CSSProperties;
 
@@ -25,7 +26,7 @@ export function TopBar({ left, bell = true }: { left: "menu" | "settings"; bell?
   const navigate = useNavigate();
   const { data } = usePlanner();
   const { profile } = useAuth();
-  const dot = hasAlerts(data, profile?.role !== "parent");
+  const dot = hasAlerts(data, isStudentRole(profile?.role));
   return (
     <div className="tb">
       <button type="button" className="ib" aria-label={L("Settings", "Tetapan")} onClick={() => navigate("/settings")}>

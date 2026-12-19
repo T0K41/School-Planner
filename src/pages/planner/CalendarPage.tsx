@@ -5,6 +5,7 @@ import { Empty, Field, FormFooter, LoadGate, PageHeader, PageShell, Sheet, useAc
 import { useAuth } from "@/hooks/useAuth";
 import { useLang } from "@/hooks/useLang";
 import { usePlanner } from "@/hooks/usePlanner";
+import { isStudentRole } from "@/lib/roles";
 import { CALENDAR_NOTE, KIND_META, STATES, calendarFor, loadState, nextSchoolHoliday, saveState, stateByCode } from "@/lib/schoolCalendar";
 import { EVENT_KINDS, fmtDate, hhmm, isoWeekday, tint, toKey, todayKey, WEEKDAYS, type EventKind, type PEvent } from "@/lib/planner";
 
@@ -62,7 +63,7 @@ export default function CalendarPage() {
   const [selected, setSelected] = useState(todayKey());
   const [editing, setEditing] = useState<PEvent | "new" | null>(null);
   useOpenOnNew(() => setEditing("new"));
-  const student = profile?.role !== "parent";
+  const student = isStudentRole(profile?.role);
   const [stateCode, setStateCode] = useState<string | null>(() => loadState());
   const [pickState, setPickState] = useState(false);
   const st = stateByCode(stateCode);

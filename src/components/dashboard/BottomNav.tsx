@@ -1,10 +1,10 @@
 import { Fragment, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { Bell, CalendarDays, CircleUser, ClipboardList, FileText, House, Library, Plus, Users, type LucideIcon } from "lucide-react";
+import { Bell, CalendarDays, CircleUser, ClipboardList, FileText, House, Library, Plus, School, Users, type LucideIcon } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useLang } from "@/hooks/useLang";
 import { AddMenu } from "@/components/planner/AddMenu";
-import { dashboardPathFor } from "@/lib/roles";
+import { dashboardPathFor, isStudentRole } from "@/lib/roles";
 
 interface Item { icon: LucideIcon; en: string; ms: string; to?: string }
 
@@ -18,7 +18,7 @@ export function BottomNav() {
   if (!profile) return null;
 
   const home = dashboardPathFor(profile.role);
-  const femaleStudent = profile.gender === "female" && profile.role !== "parent";
+  const femaleStudent = profile.gender === "female" && isStudentRole(profile.role);
   const items: Item[] = femaleStudent
     ? [
         { icon: House, en: "Home", ms: "Utama", to: home },
@@ -26,6 +26,11 @@ export function BottomNav() {
         { icon: Library, en: "Subjects", ms: "Subjek", to: "/subjects" },
         { icon: CircleUser, en: "Account", ms: "Akaun", to: "/profile" },
       ]
+    : profile.role === "teacher"
+      ? [
+          { icon: School, en: "Classes", ms: "Kelas", to: home },
+          { icon: CircleUser, en: "Profile", ms: "Profil", to: "/profile" },
+        ]
     : profile.role === "parent"
       ? [
           { icon: House, en: "Dashboard", ms: "Utama", to: home },

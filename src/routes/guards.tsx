@@ -4,7 +4,7 @@ import { Alert } from "@/components/ui/Alert";
 import { FullScreenLoader } from "@/components/ui/Spinner";
 import { useAuth } from "@/hooks/useAuth";
 import { useLang } from "@/hooks/useLang";
-import { dashboardPathFor, getPostAuthPath } from "@/lib/roles";
+import { dashboardPathFor, getPostAuthPath, isStudentRole } from "@/lib/roles";
 import type { Role } from "@/types/database";
 
 function ProfileLoadError() {
@@ -60,7 +60,7 @@ export function RequireCompleteProfile() {
 export function RoleGate({ role, children }: { role: Role | "student"; children: ReactNode }) {
   const { profile } = useAuth();
   if (!profile) return null;
-  const allowed = role === "student" ? profile.role !== "parent" : profile.role === role;
+  const allowed = role === "student" ? isStudentRole(profile.role) : profile.role === role;
   if (!allowed) return <Navigate to={dashboardPathFor(profile.role)} replace />;
   return <>{children}</>;
 }

@@ -12,7 +12,7 @@ import { tint, type Subject } from "@/lib/planner";
 export function useAccent(): string {
   const { profile } = useAuth();
   if (!profile) return "a-pri";
-  if (profile.role === "parent") return "a-par";
+  if (profile.role === "parent" || profile.role === "teacher") return "a-par";
   const sec = profile.role === "secondary_student";
   if (profile.gender === "female") return sec ? "a-fsec" : "a-fpri";
   return sec ? "a-sec" : "a-pri";
@@ -24,14 +24,16 @@ export function PageShell({ children }: { children: ReactNode }) {
   return <div className={`pl ${accent}`}>{children}</div>;
 }
 
-export function PageHeader({ title, sub, onAdd, addLabel, back, extra }: { title: string; sub?: string; onAdd?: () => void; addLabel?: string; back?: string; extra?: ReactNode }) {
+export function PageHeader({ title, sub, onAdd, addLabel, back, extra }: { title: string; sub?: string; onAdd?: () => void; addLabel?: string; back?: string | null; extra?: ReactNode }) {
   const { profile } = useAuth();
   const { L } = useLang();
   return (
     <header className="pl-hd">
-      <Link to={back ?? (profile ? dashboardPathFor(profile.role) : "/")} className="bk" aria-label={L("Back to home", "Kembali ke utama")}>
-        <ChevronLeft size={22} aria-hidden="true" />
-      </Link>
+      {back !== null && (
+        <Link to={back ?? (profile ? dashboardPathFor(profile.role) : "/")} className="bk" aria-label={L("Back to home", "Kembali ke utama")}>
+          <ChevronLeft size={22} aria-hidden="true" />
+        </Link>
+      )}
       <div style={{ flex: 1, minWidth: 0 }}>
         <h1>{title}</h1>
         {sub && <small>{sub}</small>}

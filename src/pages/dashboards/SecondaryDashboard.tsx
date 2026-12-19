@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { BookHeart, BookOpen, CalendarDays, ClipboardCheck, ClipboardList, GraduationCap, Library, Star, StickyNote, Target } from "lucide-react";
+import { BookHeart, BookOpen, CalendarDays, ClipboardCheck, ClipboardList, GraduationCap, Library, School, Star, StickyNote, Target } from "lucide-react";
 import { QuickAccess, Section, SectionTitle, Sq, StatTile, TopBar, Hero } from "@/components/dashboard/parts";
 import FemaleDashboard from "./FemaleDashboard";
 import { useAuth } from "@/hooks/useAuth";
@@ -109,6 +109,7 @@ export default function SecondaryDashboard() {
             { icon: Library, label: L("Subjects", "Subjek"), bg: "#FFF6E3", ib: "#C98A0A", to: "/subjects" },
             { icon: StickyNote, label: L("Notes", "Nota"), bg: "#EEF3FF", ib: "#2F5BD9", to: "/notes" },
             { icon: Target, label: L("Goals", "Sasaran"), bg: "#E9F7EF", ib: "#1F8A5B", to: "/goals" },
+            { icon: School, label: L("Class", "Kelas"), bg: "#E0F5F2", ib: "#0F766E", to: "/classes" },
             { icon: BookHeart, label: L("Journal", "Jurnal"), bg: "#FDEFF6", ib: "#C2410C", to: "/journal" },
           ]}
         />

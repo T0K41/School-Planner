@@ -18,6 +18,8 @@ import ExamsPage from "@/pages/planner/ExamsPage";
 import NotesPage from "@/pages/planner/NotesPage";
 import JournalPage from "@/pages/planner/JournalPage";
 import GoalsPage from "@/pages/planner/GoalsPage";
+import ClassesPage from "@/pages/planner/ClassesPage";
+import ClassPage from "@/pages/planner/ClassPage";
 import CalendarPage from "@/pages/planner/CalendarPage";
 import AlertsPage from "@/pages/planner/AlertsPage";
 import ChildrenPage from "@/pages/planner/ChildrenPage";
@@ -55,6 +57,9 @@ export function AppRoutes() {
             <Route path="/dashboard/primary" element={<RoleGate role="primary_student"><PrimaryDashboard /></RoleGate>} />
             <Route path="/dashboard/secondary" element={<RoleGate role="secondary_student"><SecondaryDashboard /></RoleGate>} />
             <Route path="/dashboard/parent" element={<RoleGate role="parent"><ParentDashboard /></RoleGate>} />
+            <Route path="/dashboard/teacher" element={<RoleGate role="teacher"><ClassesPage /></RoleGate>} />
+            <Route path="/classes" element={<ClassesPage />} />
+            <Route path="/class/:id" element={<ClassPage />} />
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/timetable" element={<RoleGate role="student"><TimetablePage /></RoleGate>} />
             <Route path="/subjects" element={<RoleGate role="student"><SubjectsPage /></RoleGate>} />

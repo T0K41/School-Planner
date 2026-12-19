@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { Backpack, BookOpen, CalendarDays, Check, ClipboardList, FileText, StickyNote } from "lucide-react";
+import { Backpack, BookOpen, CalendarDays, Check, ClipboardList, FileText, School, StickyNote } from "lucide-react";
 import { QuickAccess, Section, SectionTitle, Sq, StatTile, TopBar, Hero } from "@/components/dashboard/parts";
 import FemaleDashboard from "./FemaleDashboard";
 import { useAuth } from "@/hooks/useAuth";
@@ -98,6 +98,7 @@ export default function PrimaryDashboard() {
             { icon: FileText, label: L("Exams", "Peperiksaan"), bg: "#FFF1C2", ib: "#E8A400", to: "/exams" },
             { icon: CalendarDays, label: L("Calendar", "Kalendar"), bg: "#DDF6E8", ib: "#22A35A", to: "/calendar" },
             { icon: StickyNote, label: L("Notes", "Nota"), bg: "#E9E3FF", ib: "#7C5CE0", to: "/notes" },
+            { icon: School, label: L("Class", "Kelas"), bg: "#E0F5F2", ib: "#0F766E", to: "/classes" },
           ]}
         />
       </Section>

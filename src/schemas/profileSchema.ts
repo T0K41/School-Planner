@@ -36,6 +36,18 @@ export function schemaFor(role: Role, lang: Lang) {
       school_session: session,
     });
   }
+  if (role === "teacher") {
+    return z.object({
+      role: z.literal("teacher"),
+      full_name: fullName,
+      gender,
+      school_name: schoolName,
+      phone_number: z
+        .string()
+        .trim()
+        .refine((v) => v === "" || MY_MOBILE.test(v.replace(/[\s-]/g, "")), m("Enter a valid Malaysian mobile number", "Masukkan nombor telefon bimbit Malaysia yang sah")),
+    });
+  }
   return z.object({
     role: z.literal("parent"),
     full_name: fullName,

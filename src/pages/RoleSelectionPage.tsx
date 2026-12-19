@@ -7,7 +7,7 @@ import { useLang } from "@/hooks/useLang";
 import type { Role } from "@/types/database";
 import kids from "@/assets/hero-welcome.webp";
 
-const ROLES: Role[] = ["primary_student", "secondary_student", "parent"];
+const ROLES: Role[] = ["primary_student", "secondary_student", "parent", "teacher"];
 
 export default function RoleSelectionPage() {
   const { role, setRole } = useOnboarding();

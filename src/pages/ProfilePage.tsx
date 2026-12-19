@@ -10,7 +10,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useLang } from "@/hooks/useLang";
 import { useRoleMeta } from "@/hooks/useRoleMeta";
 import { signOut } from "@/services/authService";
-import { dashboardPathFor } from "@/lib/roles";
+import { dashboardPathFor, isStudentRole } from "@/lib/roles";
 import { heroFor } from "@/lib/hero";
 import { logError, toFriendlyMessage } from "@/lib/errors";
 
@@ -33,7 +33,7 @@ export default function ProfilePage() {
 
   if (!profile || !user) return null; // guards guarantee both
   const meta = roleMeta(profile.role);
-  const isStudent = profile.role !== "parent";
+  const isStudent = isStudentRole(profile.role);
 
   async function handleSignOut() {
     setError(null);
@@ -62,11 +62,11 @@ export default function ProfilePage() {
         </div>
         <div className="pav">
           <AvatarUploader style={cssVar("--s", meta.soft)} fallback={<>
-            {profile.gender === "female" && profile.role !== "parent" && !heroFor(profile.role, "female") ? (
+            {profile.gender === "female" && isStudent && !heroFor(profile.role, "female") ? (
               <b className="av-i" aria-hidden="true">{profile.full_name.trim().charAt(0).toUpperCase()}</b>
             ) : (
               (() => {
-                const art = profile.role === "parent" ? null : heroFor(profile.role, profile.gender);
+                const art = !isStudent ? null : heroFor(profile.role, profile.gender);
                 const isGirlArt = profile.gender === "female" && art !== null;
                 return <img className={isGirlArt ? "face" : undefined} src={art ?? meta.img} alt="" />;
               })()
@@ -99,7 +99,10 @@ export default function ProfilePage() {
               <Row label={L("Session", "Sesi")} value={session(profile.school_session)} />
             </>
           ) : (
-            <Row label={L("Phone", "Telefon")} value={profile.phone_number ?? L("Not provided", "Tidak diberikan")} />
+            <>
+              {profile.role === "teacher" && <Row label={L("School", "Sekolah")} value={profile.school_name ?? "—"} />}
+              <Row label={L("Phone", "Telefon")} value={profile.phone_number ?? L("Not provided", "Tidak diberikan")} />
+            </>
           )}
         </dl>
       </Section>

@@ -7,7 +7,7 @@ interface OnboardingState {
 }
 
 const KEY = "sp.onboarding.role";
-const VALID: Role[] = ["primary_student", "secondary_student", "parent"];
+const VALID: Role[] = ["primary_student", "secondary_student", "parent", "teacher"];
 
 function readStored(): Role | null {
   try {
