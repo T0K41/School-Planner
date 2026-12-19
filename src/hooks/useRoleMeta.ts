@@ -6,6 +6,8 @@ import couple from "@/assets/couple.webp";
 import avPrimary from "@/assets/role-primary.webp";
 import avSecondary from "@/assets/role-secondary.webp";
 import avParent from "@/assets/role-parent.webp";
+import teacherImg from "@/assets/teacher.webp";
+import avTeacher from "@/assets/role-teacher.webp";
 
 export interface RoleMeta {
   title: string;
@@ -32,7 +34,7 @@ export function useRoleMeta(): (role: Role) => RoleMeta {
     if (role === "secondary_student")
       return { title: L("Secondary Student", "Pelajar Menengah"), desc: L("For Form 1–5 students.", "Untuk pelajar Tingkatan 1–5."), img: student, avatar: avSecondary, level: L("Form 1 – Form 5", "Tingkatan 1 – Tingkatan 5"), tagline: L("Focused and achieving", "Fokus dan berprestasi"), color: "#172554", soft: "#DBEAFE", mode: "sec" };
     if (role === "teacher")
-      return { title: L("Teacher", "Guru"), desc: L("Share homework, timetable and notices with your class.", "Kongsi kerja rumah, jadual dan pengumuman dengan kelas anda."), img: couple, avatar: avParent, tagline: L("Share class updates in one place", "Kongsi maklumat kelas di satu tempat"), color: "#0F766E", soft: "#DDF5F1", mode: "par" };
+      return { title: L("Teacher", "Guru"), desc: L("Share homework, timetable and notices with your class.", "Kongsi kerja rumah, jadual dan pengumuman dengan kelas anda."), img: teacherImg, avatar: avTeacher, tagline: L("Share class updates in one place", "Kongsi maklumat kelas di satu tempat"), color: "#0F766E", soft: "#DDF5F1", mode: "par" };
     return {
       title: L("Parent / Guardian", "Ibu Bapa / Penjaga"),
       desc: L("Manage and monitor your children's school activities.", "Urus dan pantau aktiviti sekolah anak anda."),
