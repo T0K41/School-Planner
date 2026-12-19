@@ -2,6 +2,7 @@ import type { Gender, Role } from "@/types/database";
 import boy from "@/assets/boy.webp";
 import student from "@/assets/student.webp";
 import couple from "@/assets/couple.webp";
+import teacher from "@/assets/teacher.webp";
 
 // Optional artwork: drop files named hero-<primary|secondary|parent>-<male|female>.webp into src/assets
 // (e.g. hero-primary-female.webp) and they are picked up automatically, no code change needed.
@@ -13,7 +14,8 @@ export function heroFor(role: Role, gender: Gender | null | undefined): string |
   const key = role === "primary_student" ? "primary" : role === "secondary_student" ? "secondary" : "parent";
   const found = custom[`/src/assets/hero-${key}-${g}.webp`];
   if (found) return found;
-  if (role === "parent" || role === "teacher") return couple; // a couple suits either parent
+  if (role === "teacher") return teacher;
+  if (role === "parent") return couple; // a couple suits either parent
   if (g === "female") return null; // no girl artwork bundled yet
   return role === "primary_student" ? boy : student;
 }
