@@ -1,6 +1,6 @@
 import { Fragment, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { Bell, CalendarDays, CircleUser, ClipboardList, FileText, House, Library, Plus, School, Users, type LucideIcon } from "lucide-react";
+import { Bell, CalendarDays, CircleUser, ClipboardList, FileText, House, Library, Plus, School, Settings, Users, type LucideIcon } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useLang } from "@/hooks/useLang";
 import { AddMenu } from "@/components/planner/AddMenu";
@@ -29,6 +29,8 @@ export function BottomNav() {
     : profile.role === "teacher"
       ? [
           { icon: School, en: "Classes", ms: "Kelas", to: home },
+          { icon: CalendarDays, en: "Calendar", ms: "Kalendar", to: "/calendar" },
+          { icon: Settings, en: "Settings", ms: "Tetapan", to: "/settings" },
           { icon: CircleUser, en: "Profile", ms: "Profil", to: "/profile" },
         ]
     : profile.role === "parent"
