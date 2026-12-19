@@ -84,19 +84,19 @@ export default function SettingsPage() {
         </>
       )}
 
-      {profile?.role !== "teacher" && <h2 className="pl-h2">{L("Shortcuts", "Pintasan")}</h2>}
+      <h2 className="pl-h2">{L("Shortcuts", "Pintasan")}</h2>
       {profile?.role !== "teacher" && <LinkRow to="/classes" icon={School} label={L("My classes", "Kelas saya")} />}
       {student && <LinkRow to="/subjects" icon={Library} label={L("Subjects", "Subjek")} />}
       {student && <LinkRow to="/goals" icon={Target} label={L("Goals", "Sasaran")} />}
       {profile?.role === "secondary_student" && <LinkRow to="/journal" icon={BookHeart} label={L("Journal", "Jurnal")} />}
       {student && <LinkRow to="/notes" icon={StickyNote} label={L("Notes", "Nota")} />}
-      {profile?.role !== "teacher" && <LinkRow to="/calendar" icon={CalendarDays} label={L("Calendar", "Kalendar")} />}
+      <LinkRow to="/calendar" icon={CalendarDays} label={L("Calendar", "Kalendar")} />
 
       <h2 className="pl-h2">{L("About", "Tentang")}</h2>
       <div className="pl-card" style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
         <ShieldCheck size={22} aria-hidden="true" style={{ color: "var(--a)", flex: "none", marginTop: 2 }} />
         <p className="pl-mut" style={{ margin: 0 }}>
-          {L("Rancang+ v1.0. Your planner is private to your account. A parent can only view it if you link them yourself.", "Rancang+ v1.0. Perancang anda adalah peribadi kepada akaun anda. Ibu bapa hanya boleh melihatnya jika anda memautkan mereka sendiri.")}
+          {profile?.role === "teacher" ? L("Rancang+ v1.0. Students and parents only read what you post to your classes. You cannot see their planners.", "Rancang+ v1.0. Murid dan ibu bapa hanya membaca apa yang anda hantar ke kelas. Anda tidak dapat melihat perancang mereka.") : L("Rancang+ v1.0. Your planner is private to your account. A parent can only view it if you link them yourself.", "Rancang+ v1.0. Perancang anda adalah peribadi kepada akaun anda. Ibu bapa hanya boleh melihatnya jika anda memautkan mereka sendiri.")}
         </p>
       </div>
 
@@ -120,7 +120,9 @@ export default function SettingsPage() {
 
       <Sheet open={delOpen} onClose={() => !delBusy && setDelOpen(false)} title={L("Delete account?", "Padam akaun?")}>
         <p className="pl-mut" style={{ margin: "0 0 10px" }}>
-          {L("This permanently deletes your profile, timetable, homework, exams, notes and any parent links. It cannot be undone.", "Ini akan memadam profil, jadual waktu, kerja sekolah, peperiksaan, nota dan semua pautan ibu bapa anda secara kekal. Ia tidak boleh dibatalkan.")}
+          {profile?.role === "teacher"
+            ? L("This permanently deletes your profile and all your classes, with everything you posted to them. Students will lose access. It cannot be undone.", "Ini akan memadam profil dan semua kelas anda, termasuk segala yang anda hantar. Murid akan hilang akses. Ia tidak boleh dibatalkan.")
+            : L("This permanently deletes your profile, timetable, homework, exams, notes and any parent links. It cannot be undone.", "Ini akan memadam profil, jadual waktu, kerja sekolah, peperiksaan, nota dan semua pautan ibu bapa anda secara kekal. Ia tidak boleh dibatalkan.")}
         </p>
         <label className="pl-f">
           <span>{L("Type", "Taip")} <b>{phrase}</b> {L("to confirm", "untuk mengesahkan")}</span>
