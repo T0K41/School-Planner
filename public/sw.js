@@ -1,6 +1,6 @@
 // Rancang+ service worker: caches the app shell so the app opens offline.
 // Data from Supabase is never cached here (it is per-user and needs the network).
-const VERSION = "rp-v1";
+const VERSION = "rp-v2";
 const SHELL = ["/", "/manifest.webmanifest", "/favicon.svg", "/icon-192.png", "/icon-512.png"];
 
 self.addEventListener("install", (e) => {
