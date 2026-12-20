@@ -1,6 +1,6 @@
 /** Legal text, English + Bahasa Melayu. Replace CONTACT_EMAIL and review with a professional before a wide public launch. */
 export const CONTACT_EMAIL = "zul22ana@gmail.com";
-export const LAST_UPDATED = "30 Nov 2026";
+export const LAST_UPDATED = "20 Dec 2026";
 
 export interface Section { h: [string, string]; p: Array<[string, string]>; list?: Array<[string, string]> }
 
@@ -11,9 +11,11 @@ export const PRIVACY: Section[] = [
   { h: ["Information we collect", "Maklumat yang kami kumpul"], p: [["We collect only what the app needs to work:", "Kami hanya mengumpul apa yang diperlukan oleh aplikasi:"]],
     list: [
       ["Your Google account name, email address and profile picture, when you sign in with Google.", "Nama akaun Google, alamat emel dan gambar profil anda, apabila anda log masuk dengan Google."],
-      ["Profile details you enter: role (primary student, secondary student or parent), name, gender, optional phone number, school name, year or form, class, school session and an optional profile photo.", "Butiran profil yang anda masukkan: peranan (pelajar sekolah rendah, pelajar sekolah menengah atau ibu bapa), nama, jantina, nombor telefon (pilihan), nama sekolah, tahun atau tingkatan, kelas, sesi sekolah dan gambar profil (pilihan)."],
+      ["Profile details you enter: role (primary student, secondary student, parent or teacher), name, gender, optional phone number, school name, year or form, class, school session and an optional profile photo.", "Butiran profil yang anda masukkan: peranan (pelajar sekolah rendah, pelajar sekolah menengah, ibu bapa atau guru), nama, jantina, nombor telefon (pilihan), nama sekolah, tahun atau tingkatan, kelas, sesi sekolah dan gambar profil (pilihan)."],
       ["Planner data you create: subjects, timetable, homework, exams, notes and calendar events.", "Data perancang yang anda cipta: subjek, jadual, kerja sekolah, peperiksaan, nota dan acara kalendar."],
       ["Child records a parent adds by hand: the child's name, gender, school details and that child's subjects, timetable, homework and exams.", "Rekod anak yang ditambah oleh ibu bapa secara manual: nama, jantina, butiran sekolah anak itu serta subjek, jadual, kerja sekolah dan peperiksaannya."],
+      ["Class data: a teacher creates classes and posts homework, timetables and notices to them. A student or parent who joins with a class code is recorded as a member of that class. A teacher only sees how many people joined, never who they are, and cannot see any student's planner.", "Data kelas: guru mencipta kelas dan menghantar tugasan, jadual dan pengumuman ke kelas itu. Pelajar atau ibu bapa yang menyertai dengan kod kelas direkodkan sebagai ahli kelas. Guru hanya nampak bilangan yang menyertai, bukan siapa mereka, dan tidak dapat melihat perancang mana-mana pelajar."],
+      ["Timetable photos: if you use Scan timetable, the photo you choose is sent to an AI provider (Google Gemini or Anthropic Claude) only to read the lessons in it. We do not store the photo. We keep a daily count of scans per account to limit use.", "Gambar jadual: jika anda guna Imbas jadual, gambar yang dipilih dihantar kepada penyedia AI (Google Gemini atau Anthropic Claude) hanya untuk membaca kelas di dalamnya. Kami tidak menyimpan gambar itu. Kami menyimpan kiraan imbasan harian bagi setiap akaun untuk mengehadkan penggunaan."],
       ["Account link data: one-time link codes and the links between a parent account and a student account.", "Data pautan akaun: kod pautan sekali guna dan pautan antara akaun ibu bapa dengan akaun pelajar."],
     ] },
   { h: ["Children and young people", "Kanak-kanak dan remaja"], p: [[
@@ -25,8 +27,8 @@ export const PRIVACY: Section[] = [
   { h: ["Who can see your information", "Siapa boleh melihat maklumat anda"], p: [[
     "Your planner is private to your account. If a student creates a link code and a parent enters it, that parent can view the student's subjects, timetable, homework and exams, but cannot change them, and cannot see the student's notes, journal entries or personal events. A student or parent can remove the link at any time.",
     "Perancang anda adalah peribadi kepada akaun anda. Jika pelajar mencipta kod pautan dan ibu bapa memasukkannya, ibu bapa itu boleh melihat subjek, jadual, kerja sekolah dan peperiksaan pelajar, tetapi tidak boleh mengubahnya dan tidak boleh melihat nota, entri jurnal atau acara peribadi pelajar. Pelajar atau ibu bapa boleh membuang pautan pada bila-bila masa."],
-    ["We use these service providers to run the app: Google (sign-in), Supabase (database, authentication and file storage) and Vercel (hosting). They process data on our behalf, and their servers may be outside Malaysia.",
-     "Kami menggunakan penyedia perkhidmatan ini untuk menjalankan aplikasi: Google (log masuk), Supabase (pangkalan data, pengesahan dan storan fail) dan Vercel (pengehosan). Mereka memproses data bagi pihak kami dan pelayan mereka mungkin berada di luar Malaysia."],
+    ["We use these service providers to run the app: Google (sign-in), Supabase (database, authentication and file storage), Vercel (hosting) and, only when you scan a timetable, Google or Anthropic (AI reading of the photo). They process data on our behalf, and their servers may be outside Malaysia.",
+     "Kami menggunakan penyedia perkhidmatan ini untuk menjalankan aplikasi: Google (log masuk), Supabase (pangkalan data, pengesahan dan storan fail), Vercel (pengehosan) dan, hanya apabila anda mengimbas jadual, Google atau Anthropic (bacaan AI pada gambar). Mereka memproses data bagi pihak kami dan pelayan mereka mungkin berada di luar Malaysia."],
     ["Rancang+ is free. The Settings page has an optional DuitNow QR for voluntary support. Payments are made in your own banking app; we do not collect or store payment details through Rancang+.", "Rancang+ percuma. Halaman Tetapan ada DuitNow QR pilihan untuk sokongan sukarela. Pembayaran dibuat dalam app bank anda sendiri; kami tidak mengumpul atau menyimpan butiran pembayaran melalui Rancang+."]] },
   { h: ["Security", "Keselamatan"], p: [[
     "Data is sent over HTTPS and every database table is protected so that an account can only read its own rows. No online service can be guaranteed to be completely secure, so please keep your Google account safe.",
