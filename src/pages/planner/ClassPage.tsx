@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
-import { ClipboardList, Info, Megaphone, CalendarDays, Trash2 } from "lucide-react";
+import { ClipboardList, Info, Megaphone, CalendarDays, ScanLine, Trash2 } from "lucide-react";
+import ScanTimetable from "@/components/planner/ScanTimetable";
+import type { ScanSlot } from "@/services/scanService";
 import { Empty, Field, FormFooter, PageHeader, PageShell, Sheet, useAction } from "@/components/planner/ui";
 import { useAuth } from "@/hooks/useAuth";
 import { useLang } from "@/hooks/useLang";
@@ -184,6 +186,7 @@ export default function ClassPage() {
   const [failed, setFailed] = useState(false);
   const [tab, setTab] = useState<ClassKind>("hw");
   const [posting, setPosting] = useState(false);
+  const [scanning, setScanning] = useState(false);
   const [info, setInfo] = useState(false);
 
   const load = useCallback(() => {
@@ -217,7 +220,7 @@ export default function ClassPage() {
         back={home}
         onAdd={teacher && cls ? () => setPosting(true) : undefined}
         addLabel={sendLabel}
-        extra={cls ? <button type="button" className="pl-add pl-ico2" onClick={() => setInfo(true)} aria-label={teacher ? L("Class code", "Kod kelas") : L("Class info", "Maklumat kelas")}><Info size={22} aria-hidden="true" /></button> : undefined}
+        extra={cls ? <>{teacher && tab === "tt" && <button type="button" className="pl-add pl-ico2" onClick={() => setScanning(true)} aria-label={L("Scan timetable", "Imbas jadual")}><ScanLine size={22} aria-hidden="true" /></button>}<button type="button" className="pl-add pl-ico2" onClick={() => setInfo(true)} aria-label={teacher ? L("Class code", "Kod kelas") : L("Class info", "Maklumat kelas")}><Info size={22} aria-hidden="true" /></button></> : undefined}
       />
       <div className="cls-tabs" role="tablist">
         {tabs.map(({ k, en, ms }) => (
@@ -243,6 +246,13 @@ export default function ClassPage() {
         <>
           <Sheet open={posting} onClose={() => setPosting(false)} title={sendLabel}>
             {posting && <PostForm classId={cls.id} kind={tab} onSaved={(i) => setItems((cur) => [i, ...(cur ?? [])])} onClose={() => setPosting(false)} />}
+          </Sheet>
+          <Sheet open={scanning} onClose={() => setScanning(false)} title={L("Scan timetable", "Imbas jadual")}>
+            {scanning && <ScanTimetable onClose={() => setScanning(false)} onSave={async (slots: ScanSlot[]) => {
+              const made: ClassItem[] = [];
+              for (const x of slots) made.push(await addItem(cls.id, { kind: "tt", day_of_week: x.day, start_time: x.start, end_time: x.end, subject: x.subject, room: x.room.trim() || null }));
+              setItems((cur) => [...made, ...(cur ?? [])]);
+            }} />}
           </Sheet>
           <Sheet open={info} onClose={() => setInfo(false)} title={teacher ? L("Class code", "Kod kelas") : cls.name}>
             {info && <InfoSheet cls={cls} teacher={teacher} count={count} onClose={() => setInfo(false)} onGone={() => navigate(home, { replace: true })} />}

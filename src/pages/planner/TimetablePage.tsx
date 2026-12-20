@@ -1,11 +1,13 @@
 import { useState, type FormEvent } from "react";
-import { CalendarDays, Share2 } from "lucide-react";
+import { CalendarDays, ScanLine, Share2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Empty, Field, FormFooter, LoadGate, PageHeader, PageShell, Sheet, SubjectSelect, useAction, useOpenOnNew } from "@/components/planner/ui";
 import TimetableBoard, { DailyTip, WeekChips } from "@/components/planner/TimetableBoard";
 import { useLang } from "@/hooks/useLang";
 import { usePlanner } from "@/hooks/usePlanner";
-import { hhmm, isoWeekday, WEEKDAYS, type Entry } from "@/lib/planner";
+import ScanTimetable from "@/components/planner/ScanTimetable";
+import { COLORS, hhmm, isoWeekday, WEEKDAYS, type Entry, type Subject } from "@/lib/planner";
+import type { ScanSlot } from "@/services/scanService";
 import { renderTimetable, shareTimetable } from "@/lib/shareTimetable";
 
 export function EntryForm({ initial, day, onClose }: { initial: Entry | null; day: number; onClose: () => void }) {
@@ -51,7 +53,8 @@ export function EntryForm({ initial, day, onClose }: { initial: Entry | null; da
 
 export default function TimetablePage() {
   const { L, lang } = useLang();
-  const { data } = usePlanner();
+  const { data, addMany } = usePlanner();
+  const [scanning, setScanning] = useState(false);
   const [sharing, setSharing] = useState(false);
   const today = isoWeekday(new Date());
   const [day, setDay] = useState(today);
@@ -64,6 +67,16 @@ export default function TimetablePage() {
       await shareTimetable(blob, "rancangplus-timetable");
     } finally { setSharing(false); }
   }
+  /** Match scanned subject names to existing subjects (case-insensitive), create the ones that are missing, then add the lessons. */
+  async function saveScan(slots: ScanSlot[]) {
+    const byName = new Map(data.subjects.map((x) => [x.name.trim().toLowerCase(), x.id]));
+    const missing = [...new Set(slots.map((x) => x.subject.trim()))].filter((n) => !byName.has(n.toLowerCase()));
+    if (missing.length) {
+      const made = await addMany<Subject>("subjects", missing.map((name, i) => ({ name, teacher: null, color: COLORS[(data.subjects.length + i) % COLORS.length] })));
+      made.forEach((m) => byName.set(m.name.trim().toLowerCase(), m.id));
+    }
+    await addMany("timetable_entries", slots.map((x) => ({ subject_id: byName.get(x.subject.trim().toLowerCase()), weekday: x.day, start_time: x.start, end_time: x.end, room: x.room.trim() || null })));
+  }
   const hasRows = data.timetable_entries.some((e) => e.weekday === day);
 
   return (
@@ -74,6 +87,7 @@ export default function TimetablePage() {
         onAdd={() => setEditing("new")}
         addLabel={L("Add class", "Tambah kelas")}
         extra={<>
+          <button type="button" className="pl-pill pl-ico" onClick={() => setScanning(true)} aria-label={L("Scan timetable", "Imbas jadual")} title={L("Scan", "Imbas")}><ScanLine size={18} aria-hidden="true" /></button>
           <button type="button" className="pl-pill" onClick={() => setDay(today)}><CalendarDays size={18} aria-hidden="true" />{L("Today", "Hari Ini")}</button>
           {data.timetable_entries.length > 0 && <button type="button" className="pl-pill pl-ico" disabled={sharing} onClick={() => void share()} aria-label={L("Share timetable as image", "Kongsi jadual sebagai gambar")} title={L("Share", "Kongsi")}><Share2 size={18} aria-hidden="true" /></button>}
         </>}
@@ -82,8 +96,9 @@ export default function TimetablePage() {
         <WeekChips day={day} onPick={setDay} has={(n) => data.timetable_entries.some((e) => e.weekday === n)} />
 
         {data.subjects.length === 0 ? (
-          <Empty icon={CalendarDays} title={L("Add your subjects first", "Tambah subjek anda dahulu")} text={L("A class needs a subject. It only takes a moment.", "Setiap kelas perlukan subjek. Ia hanya ambil seketika.")}>
-            <Link to="/subjects" className="pl-btn pl-pri">{L("Go to Subjects", "Ke Subjek")}</Link>
+          <Empty icon={CalendarDays} title={L("Add your subjects first", "Tambah subjek anda dahulu")} text={L("A class needs a subject. Or scan your timetable and we will add the subjects for you.", "Setiap kelas perlukan subjek. Atau imbas jadual anda dan kami akan tambah subjek untuk anda.")}>
+            <button type="button" className="pl-btn pl-pri" onClick={() => setScanning(true)}>{L("Scan my timetable", "Imbas jadual saya")}</button>
+            <Link to="/subjects" className="pl-btn pl-gh">{L("Go to Subjects", "Ke Subjek")}</Link>
           </Empty>
         ) : !hasRows ? (
           <Empty icon={CalendarDays} title={L("No classes on this day", "Tiada kelas pada hari ini")}>
@@ -94,6 +109,9 @@ export default function TimetablePage() {
         )}
         <DailyTip />
       </LoadGate>
+      <Sheet open={scanning} onClose={() => setScanning(false)} title={L("Scan timetable", "Imbas jadual")}>
+        {scanning && <ScanTimetable onSave={saveScan} onClose={() => setScanning(false)} />}
+      </Sheet>
       <Sheet open={editing !== null} onClose={() => setEditing(null)} title={editing && editing !== "new" ? L("Edit class", "Ubah kelas") : L("New class", "Kelas baharu")}>
         {editing !== null && <EntryForm initial={editing === "new" ? null : editing} day={day} onClose={() => setEditing(null)} />}
       </Sheet>
