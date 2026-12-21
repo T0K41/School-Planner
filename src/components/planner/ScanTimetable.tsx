@@ -27,9 +27,10 @@ export default function ScanTimetable({ onSave, onClose }: { onSave: (slots: Sca
     } catch (e) {
       logError("timetable.scan", e);
       const k = e instanceof ScanError ? e.kind : "network";
+      const code = e instanceof ScanError && e.code ? ` (${e.code})` : "";
       setError(k === "limit" ? L("You have reached today's scan limit. Try again tomorrow or add classes by hand.", "Had imbasan hari ini dah dicapai. Cuba esok atau tambah kelas secara manual.")
         : k === "unreadable" ? L("We couldn't read that photo. Try a clearer one.", "Gambar tu tak dapat dibaca. Cuba gambar yang lebih jelas.")
-        : L("Something went wrong. Check your connection and try again.", "Sesuatu tidak kena. Semak sambungan internet dan cuba lagi."));
+        : L("Something went wrong. Check your connection and try again.", "Sesuatu tidak kena. Semak sambungan internet dan cuba lagi.") + code);
     } finally { setBusy(false); if (cam.current) cam.current.value = ""; if (gal.current) gal.current.value = ""; }
   }
 
