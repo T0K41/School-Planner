@@ -3,9 +3,12 @@ import { supabase } from "@/lib/supabase";
 export interface ScanSlot { day: number; start: string; end: string; subject: string; room: string }
 export type ScanErrorKind = "limit" | "unreadable" | "network";
 
+/** Short technical code shown under the error so a failure can be traced (e.g. "404", "server", "ai_failed"). */
+
 export class ScanError extends Error {
   kind: ScanErrorKind;
-  constructor(kind: ScanErrorKind) { super(kind); this.kind = kind; }
+  code: string;
+  constructor(kind: ScanErrorKind, code = "") { super(kind); this.kind = kind; this.code = code; }
 }
 
 /** Shrink the photo before upload: phones make 5-12 MB pictures, 1600px is plenty to read a timetable. */
@@ -30,8 +33,12 @@ export async function scanTimetable(file: File): Promise<ScanSlot[]> {
   try { image = await toJpegBase64(file); } catch { throw new ScanError("unreadable"); }
   const { data, error } = await supabase.functions.invoke("scan-timetable", { body: { image, media_type: "image/jpeg" } });
   if (error) {
-    const status = (error as { context?: { status?: number } }).context?.status;
-    throw new ScanError(status === 429 ? "limit" : status === 502 || status === 400 ? "unreadable" : "network");
+    const res = (error as { context?: Response }).context;
+    const status = res?.status;
+    let body = "";
+    try { body = ((await res?.clone().json()) as { error?: string } | undefined)?.error ?? ""; } catch { /* no JSON body */ }
+    const code = [status, body].filter(Boolean).join(" ") || "no_response";
+    throw new ScanError(status === 429 ? "limit" : body === "ai_failed" || body === "bad_image" ? "unreadable" : "network", code);
   }
   const slots = (data as { slots?: ScanSlot[] } | null)?.slots ?? [];
   return slots;
